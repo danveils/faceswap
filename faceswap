@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Face Swap App - Deployment Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .card {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            font-size: 1.4rem;
+            margin: 20px 0 15px;
+            color: #fdbb2d;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .price-table th, .price-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .price-table th {
+            background-color: rgba(0, 0, 0, 0.2);
+            color: #fdbb2d;
+        }
+        
+        .price-table tr:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        
+        .hosting-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .hosting-card {
+            flex: 1;
+            min-width: 300px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 10px;
+            padding: 20px;
+            transition: transform 0.3s ease;
+        }
+        
+        .hosting-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .hosting-card h3 {
+            color: #25D366;
+            margin-top: 0;
+        }
+        
+        .code-block {
+            background: #2d3748;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 15px 0;
+            overflow-x: auto;
+            font-family: monospace;
+        }
+        
+        .button {
+            display: inline-block;
+            background: #25D366;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .button:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+        }
+        
+        .button.secondary {
+            background: #5458ED;
+        }
+        
+        .button.secondary:hover {
+            background: #3A3DBA;
+        }
+        
+        .button.warning {
+            background: #ff9966;
+        }
+        
+        .button.warning:hover {
+            background: #ff5e62;
+        }
+        
+        .recommended {
+            position: relative;
+            border: 2px solid #25D366;
+        }
+        
+        .recommended::after {
+            content: "RECOMMENDED";
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            font-size: 0.7rem;
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .hosting-options {
+                flex-direction: column;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Face Swap App Deployment Guide</h1>
+            <p class="subtitle">Cost-effective hosting solutions for your WhatsApp face swap application</p>
+        </header>
+        
+        <div class="card">
+            <h2>Free Hosting Options</h2>
+            <p>These platforms offer free tiers that are perfect for testing and small-scale applications:</p>
+            
+            <div class="hosting-options">
+                <div class="hosting-card">
+                    <h3>GitHub Pages</h3>
+                    <p><strong>Cost:</strong> Free</p>
+                    <p><strong>Best for:</strong> Static websites, simple applications</p>
+                    <p><strong>Limitations:</strong> No backend processing, limited to frontend only</p>
+                    <a href="https://pages.github.com/" class="button" target="_blank">Get Started</a>
+                </div>
+                
+                <div class="hosting-card">
+                    <h3>Netlify</h3>
+                    <p><strong>Cost:</strong> Free tier available</p>
+                    <p><strong>Best for:</strong> Static sites with form handling</p>
+                    <p><strong>Limitations:</strong> Limited serverless functions on free tier</p>
+                    <a href="https://www.netlify.com/" class="button" target="_blank">Get Started</a>
+                </div>
+                
+                <div class="hosting-card">
+                    <h3>Vercel</h3>
+                    <p><strong>Cost:</strong> Free tier available</p>
+                    <p><strong>Best for:</strong> Frontend applications</p>
+                    <p><strong>Limitations:</strong> Limited serverless functions</p>
+                    <a href="https://vercel.com/" class="button" target="_blank">Get Started</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>Low-Cost Paid Options</h2>
+            <p>For more features and better performance, these options are very affordable:</p>
+            
+            <div class="hosting-options">
+                <div class="hosting-card recommended">
+                    <h3>Shared Hosting</h3>
+                    <p><strong>Cost:</strong> $2-5/month</p>
+                    <p><strong>Best for:</strong> Beginners, small applications</p>
+                    <p><strong>Providers:</strong> Namecheap, Hostinger, Bluehost</p>
+                    <a href="https://www.namecheap.com/hosting/shared/" class="button secondary" target="_blank">Explore Options</a>
+                </div>
+                
+                <div class="hosting-card">
+                    <h3>Cloudflare Pages</h3>
+                    <p><strong>Cost:</strong> Free with paid upgrades</p>
+                    <p><strong>Best for:</strong> Global performance</p>
+                    <p><strong>Advantages:</strong> Excellent CDN, DDoS protection</p>
+                    <a href="https://pages.cloudflare.com/" class="button secondary" target="_blank">Get Started</a>
+                </div>
+                
+                <div class="hosting-card">
+                    <h3>AWS S3 + CloudFront</h3>
+                    <p><strong>Cost:</strong> Pay-as-you-go (typically <$1/month for low traffic)</p>
+                    <p><strong>Best for:</strong> Scalable static hosting</p>
+                    <p><strong>Advantages:</strong> Highly scalable, reliable</p>
+                    <a href="https://aws.amazon.com/s3/" class="button secondary" target="_blank">Learn More</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>Step-by-Step Deployment Guide</h2>
+            
+            <h3>Using Netlify (Recommended for Beginners)</h3>
+            <ol>
+                <li>Create a GitHub account if you don't have one</li>
+                <li>Create a new repository and upload your HTML, CSS, and JS files</li>
+                <li>Create a Netlify account at <a href="https://netlify.com" target="_blank">netlify.com</a></li>
+                <li>Click "New site from Git"</li>
+                <li>Connect your GitHub account and select your repository</li>
+                <li>Configure build settings (leave blank for simple HTML sites)</li>
+                <li>Click "Deploy site"</li>
+                <li>Your site will be live at a URL like https://yoursite.netlify.app</li>
+            </ol>
+            
+            <h3>Using Shared Hosting (e.g., Namecheap)</h3>
+            <ol>
+                <li>Purchase a shared hosting plan (starting at ~$2/month)</li>
+                <li>Register a domain name or use the provided subdomain</li>
+                <li>Access your cPanel dashboard</li>
+                <li>Use File Manager or FTP to upload your HTML, CSS, and JS files</li>
+                <li>Place files in the public_html directory</li>
+                <li>Visit your domain to see the live site</li>
+            </ol>
+            
+            <h3>Using Cloudflare Pages</h3>
+            <ol>
+                <li>Create a Cloudflare account</li>
+                <li>Go to Pages in the dashboard</li>
+                <li>Connect your Git provider (GitHub, GitLab, etc.)</li>
+                <li>Select your repository</li>
+                <li>Configure build settings (no build command for static sites)</li>
+                <li>Set publish directory to "/"</li>
+                <li>Click "Deploy site"</li>
+            </ol>
+        </div>
+        
+        <div class="card">
+            <h2>Cost Comparison</h2>
+            
+            <table class="price-table">
+                <thead>
+                    <tr>
+                        <th>Provider</th>
+                        <th>Cost</th>
+                        <th>Storage</th>
+                        <th>Bandwidth</th>
+                        <th>Best For</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>GitHub Pages</td>
+                        <td>Free</td>
+                        <td>1GB</td>
+                        <td>100GB/month</td>
+                        <td>Simple static sites</td>
+                    </tr>
+                    <tr>
+                        <td>Netlify</td>
+                        <td>Free</td>
+                        <td>100GB</td>
+                        <td>100GB/month</td>
+                        <td>Static sites with forms</td>
+                    </tr>
+                    <tr>
+                        <td>Vercel</td>
+                        <td>Free</td>
+                        <td>100GB</td>
+                        <td>100GB/month</td>
+                        <td>Frontend applications</td>
+                    </tr>
+                    <tr>
+                        <td>Shared Hosting</td>
+                        <td>$2-5/month</td>
+                        <td>Unlimited</td>
+                        <td>Unlimited</td>
+                        <td>Beginners, small apps</td>
+                    </tr>
+                    <tr>
+                        <td>AWS S3 + CloudFront</td>
+                        <td>Pay-per-use (~$0.50/month)</td>
+                        <td>Pay-per-use</td>
+                        <td>Pay-per-use</td>
+                        <td>Scalable applications</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="card">
+            <h2>Important Considerations</h2>
+            
+            <h3>SSL Certificate</h3>
+            <p>All recommended providers include free SSL certificates, which are essential for accessing the camera and microphone in browsers.</p>
+            
+            <h3>Custom Domain</h3>
+            <p>Most providers allow you to use a custom domain. Free options usually provide a subdomain (e.g., yoursite.netlify.app).</p>
+            
+            <h3>Performance Tips</h3>
+            <ul>
+                <li>Optimize images to reduce loading times</li>
+                <li>Minify CSS and JavaScript files</li>
+                <li>Enable compression on your hosting provider</li>
+                <li>Use a CDN for better global performance</li>
+            </ul>
+            
+            <h3>Camera Access Requirements</h3>
+            <p>For security reasons, browsers require HTTPS to access camera and microphone features. All recommended providers offer HTTPS support.</p>
+        </div>
+        
+        <div class="card">
+            <h2>Troubleshooting Common Issues</h2>
+            
+            <h3>Camera/Microphone Not Working</h3>
+            <p>Ensure your site is served over HTTPS. Most free hosting providers include this automatically.</p>
+            
+            <h3>Page Not Updating</h3>
+            <p>Clear your browser cache or do a hard refresh (Ctrl+F5) to see changes after deployment.</p>
+            
+            <h3>Domain Not Connecting</h3>
+            <p>If using a custom domain, check your DNS settings and allow up to 24 hours for propagation.</p>
+        </div>
+        
+        <div class="card">
+            <h2>Next Steps</h2>
+            <p>Once your app is deployed, you can share the URL with others. For WhatsApp video calls, you'll need to:</p>
+            <ol>
+                <li>Open the app on your phone or computer</li>
+                <li>Start a WhatsApp video call</li>
+                <li>Use screen sharing to share the face swap app window</li>
+                <li>Position your face correctly in the camera view</li>
+            </ol>
+            
+            <p>Remember that more advanced face swapping with precise lip sync would require additional backend processing, which might involve additional costs for server resources.</p>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="#" class="button">Download HTML File</a>
+                <a href="#" class="button secondary">View Demo</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple functionality for demonstration
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add download functionality
+            const downloadBtn = document.querySelector('a[href="#"]:first-child');
+            downloadBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('In a real implementation, this would download the HTML file. For now, save this page from your browser.');
+            });
+            
+            // Add demo functionality
+            const demoBtn = document.querySelector('a[href="#"]:last-child');
+            demoBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                alert('Demo would open in a new tab. This is just a deployment guide page.');
+            });
+            
+            // Add smooth scrolling for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
